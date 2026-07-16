@@ -1,9 +1,16 @@
-from fastapi import APIRouter
+import re
+import uuid
+from datetime import datetime
 
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from .db import get_session
 from .engine.allocation import allocate as engine_allocate
 from .engine.forecast import forecast as engine_forecast
 from .engine.scenarios import derive_scenarios
 from .engine.types import Driver, Params, Zone
+from .models import Scenario
 from .schemas import (
     AllocateRequest,
     AllocateResponse,
@@ -11,6 +18,9 @@ from .schemas import (
     ForecastResponse,
     RunRequest,
     RunResponse,
+    ScenarioDetail,
+    ScenarioSaveRequest,
+    ScenarioSummary,
 )
 
 router = APIRouter(prefix="/api")
@@ -79,4 +89,60 @@ def run_endpoint(req: RunRequest) -> RunResponse:
             },
         ),
         active_scenario_id=req.active_scenario_id,
+    )
+
+
+def _slugify(name: str) -> str:
+    slug = re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-")
+    return slug or f"scenario-{uuid.uuid4().hex[:8]}"
+
+
+@router.get("/scenarios", response_model=list[ScenarioSummary])
+def list_scenarios(session: Session = Depends(get_session)) -> list[ScenarioSummary]:
+    rows = session.query(Scenario).order_by(Scenario.updated_at.desc()).all()
+    return [
+        ScenarioSummary(
+            id=r.id, name=r.name, narrative=r.narrative, updated_at=r.updated_at.isoformat()
+        )
+        for r in rows
+    ]
+
+
+@router.get("/scenarios/{scenario_id}", response_model=ScenarioDetail)
+def get_scenario(scenario_id: str, session: Session = Depends(get_session)) -> ScenarioDetail:
+    row = session.get(Scenario, scenario_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Scenario not found")
+    return ScenarioDetail(
+        id=row.id,
+        name=row.name,
+        narrative=row.narrative,
+        payload=row.payload,
+        updated_at=row.updated_at.isoformat(),
+    )
+
+
+@router.post("/scenarios", response_model=ScenarioDetail)
+def save_scenario(
+    req: ScenarioSaveRequest, session: Session = Depends(get_session)
+) -> ScenarioDetail:
+    scenario_id = _slugify(req.name)
+    if session.get(Scenario, scenario_id) is not None:
+        scenario_id = f"{scenario_id}-{uuid.uuid4().hex[:6]}"
+    row = Scenario(
+        id=scenario_id,
+        name=req.name,
+        narrative=req.narrative,
+        payload=req.payload,
+        created_at=datetime.utcnow(),
+        updated_at=datetime.utcnow(),
+    )
+    session.add(row)
+    session.commit()
+    return ScenarioDetail(
+        id=row.id,
+        name=row.name,
+        narrative=row.narrative,
+        payload=row.payload,
+        updated_at=row.updated_at.isoformat(),
     )
