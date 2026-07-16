@@ -66,3 +66,48 @@ def histogram(
     indices = np.clip(((samples - lo) / bin_width).astype(int), 0, bins - 1)
     counts = np.bincount(indices, minlength=bins)[:bins]
     return edges.tolist(), counts.tolist()
+
+
+HISTOGRAM_BINS = 32
+HISTOGRAM_LO = 600.0
+HISTOGRAM_HI = 2600.0
+
+
+def attribution(anchor: float, drivers: Sequence[Driver]) -> list[Contribution]:
+    contributions: list[Contribution] = []
+    running = anchor
+    for d in drivers:
+        effect_pct = driver_effect(d, d.s)
+        next_price = running * (1 + effect_pct / 100)
+        contributions.append(
+            Contribution(
+                id=d.id,
+                name=DRIVER_NAMES.get(d.id, d.id),
+                effect_pct=effect_pct,
+                contribution_usd=next_price - running,
+            )
+        )
+        running = next_price
+    return contributions
+
+
+def forecast(
+    anchor: float,
+    drivers: Sequence[Driver],
+    n_draws: int = 10000,
+    seed: int | None = 42,
+    bins: int = HISTOGRAM_BINS,
+    lo: float = HISTOGRAM_LO,
+    hi: float = HISTOGRAM_HI,
+) -> ForecastResult:
+    rng = np.random.default_rng(seed)
+    samples = monte_carlo(anchor, drivers, n_draws, rng)
+    edges, counts = histogram(samples, bins, lo, hi)
+    return ForecastResult(
+        central=central_price(anchor, drivers),
+        percentiles=percentiles(samples),
+        histogram_edges=edges,
+        histogram_counts=counts,
+        attribution=attribution(anchor, drivers),
+        samples=samples.tolist(),
+    )
