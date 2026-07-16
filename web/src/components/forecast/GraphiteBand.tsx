@@ -16,9 +16,9 @@ export function GraphiteBand({ anchor, drivers, percentiles, dimmed }: { anchor:
       <p className="font-mono text-[11px] uppercase tracking-wider text-[#8D9198]">Scenario band · USD / t concentrate</p>
       <div className="grid grid-cols-3 mt-1.5 rounded-lg overflow-hidden gap-px bg-graphite-line" style={{ transition: 'opacity 200ms' }}>
         {cells.map(([id, label, v, sub]) => (
-          <div key={id} className="bg-graphite-2 py-4 px-5 text-center">
+          <div key={id} className={`bg-graphite-2 py-4 px-5 text-center transition-opacity duration-200 ${dimmed && id !== 'base' ? 'opacity-40' : ''}`}>
             <div className={`text-[11px] uppercase tracking-wider mb-1.5 ${cellColor[id as keyof typeof cellColor]}`}>{label}</div>
-            <div className={`font-mono text-2xl font-medium text-white ${id !== 'base' && dimmed ? 'opacity-40' : ''}`}>
+            <div className={`font-mono text-2xl font-medium text-white`}>
               {v == null ? '—' : `$${Math.round(v).toLocaleString()}`}
             </div>
             <div className={`text-[11px] mt-1 ${cellColor[id as keyof typeof cellColor]}`}>{sub}</div>

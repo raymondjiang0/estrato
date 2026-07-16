@@ -44,7 +44,7 @@ export function ForecastRoute({ onSendToDecision }: { onSendToDecision: () => vo
     return () => fireForecast.cancel()
   }, [anchor, drivers, fireForecast])
 
-  if (drivers.length === 0) return null
+  if (drivers.length === 0) return <SkeletonBody />
 
   const percentiles = forecast?.percentiles ?? null
 
@@ -95,6 +95,19 @@ export function ForecastRoute({ onSendToDecision }: { onSendToDecision: () => vo
       </div>
 
       <AssumptionsPanel />
+    </div>
+  )
+}
+
+function SkeletonBody() {
+  return (
+    <div className="animate-pulse space-y-4">
+      <div className="h-6 w-1/2 bg-hairline rounded" />
+      <div className="h-40 bg-raised rounded" />
+      <div className="grid md:grid-cols-2 gap-5">
+        <div className="h-64 bg-raised rounded" />
+        <div className="h-64 bg-raised rounded" />
+      </div>
     </div>
   )
 }
