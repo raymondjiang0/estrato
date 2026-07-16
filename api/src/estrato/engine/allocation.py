@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from estrato.engine.types import Params, Zone, ZoneEconomics
+from collections.abc import Sequence
+
+from estrato.engine.types import Params, RecommendationFacts, Zone, ZoneEconomics
 
 
 def npv(annual_musd: float, disc_pct: float, horizon_yrs: int, capex_musd: float) -> float:
@@ -84,3 +86,96 @@ def zone_status(zone: Zone, active_price: float, p10_price: float, params: Param
     bar2 = econ.npv_musd > 0 and (econ.irr_pct is not None and econ.irr_pct >= params.hurdle)
     p10_ok = _npv_at(zone, p10_price, params) > 0
     return "go" if bar2 and p10_ok else "hold"
+
+
+def allocate(
+    zones: Sequence[Zone],
+    active_price: float,
+    p10_price: float,
+    params: Params,
+    active_scenario_name: str,
+) -> tuple[list[ZoneEconomics], RecommendationFacts]:
+    per_zone: list[ZoneEconomics] = []
+    for z in zones:
+        econ = evaluate_zone(z, active_price, params)
+        p10_npv = _npv_at(z, p10_price, params) if z.capex > 0 else None
+        status = zone_status(z, active_price, p10_price, params)
+        p10_slack = p10_npv if p10_npv is not None else None
+        per_zone.append(
+            ZoneEconomics(
+                id=econ.id,
+                prod_tpy=econ.prod_tpy,
+                unit_margin_usd=econ.unit_margin_usd,
+                npv_musd=econ.npv_musd,
+                irr_pct=econ.irr_pct,
+                capital_eff=econ.capital_eff,
+                npv_at_p10_musd=p10_npv,
+                p10_slack_musd=p10_slack,
+                payback_yr=econ.payback_yr,
+                status=status,
+            )
+        )
+
+    ranked = sorted(
+        [(z.id, e.capital_eff) for z, e in zip(zones, per_zone) if e.status == "go" and e.capital_eff is not None],
+        key=lambda t: t[1],
+        reverse=True,
+    )
+
+    fundable_indices = [i for i, (z, e) in enumerate(zip(zones, per_zone)) if e.status == "go" and z.capex > 0]
+    oxide = zones[0]
+    oxide_econ = per_zone[0]
+
+    if not fundable_indices:
+        p10_ok = oxide_econ.unit_margin_usd > 0 and (
+            _unit_margin(p10_price, oxide, params.royalty) > 0
+        )
+        rec = RecommendationFacts(
+            zone_id=oxide.id,
+            zone_name=oxide.name,
+            capital_deployed_musd=0.0,
+            prod_tpy=oxide_econ.prod_tpy,
+            rate_tpm=_achievable_tpm(oxide),
+            payback_yr=None,
+            npv_at_active_musd=oxide_econ.npv_musd,
+            p10_price_usd=p10_price,
+            npv_at_p10_musd=None,
+            p10_slack_musd=None,
+            p10_test_passed=p10_ok,
+            rate_limited=False,
+            deepest_index=0,
+            best_increment_zone_id=None,
+            best_increment_capital_eff=None,
+            ranking=ranked,
+            active_scenario_name=active_scenario_name,
+        )
+        return per_zone, rec
+
+    deepest = max(fundable_indices)
+    deepest_zone = zones[deepest]
+    deepest_econ = per_zone[deepest]
+    capital = sum(zones[i].capex for i in range(1, deepest + 1))
+    payback = capital / (deepest_econ.prod_tpy * deepest_econ.unit_margin_usd / 1e6) if capital > 0 else None
+    best = ranked[0] if ranked else (None, None)
+    rate_limited = deepest_zone.rate_tpm < deepest_zone.plant_cap_tpm
+
+    rec = RecommendationFacts(
+        zone_id=deepest_zone.id,
+        zone_name=deepest_zone.name,
+        capital_deployed_musd=capital,
+        prod_tpy=deepest_econ.prod_tpy,
+        rate_tpm=_achievable_tpm(deepest_zone),
+        payback_yr=payback,
+        npv_at_active_musd=deepest_econ.npv_musd,
+        p10_price_usd=p10_price,
+        npv_at_p10_musd=deepest_econ.npv_at_p10_musd,
+        p10_slack_musd=deepest_econ.p10_slack_musd,
+        p10_test_passed=True,
+        rate_limited=rate_limited,
+        deepest_index=deepest,
+        best_increment_zone_id=best[0],
+        best_increment_capital_eff=best[1],
+        ranking=ranked,
+        active_scenario_name=active_scenario_name,
+    )
+    return per_zone, rec
