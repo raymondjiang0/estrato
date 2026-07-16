@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "anchor only (all drivers at s=0)",
+      "anchor": 1300,
+      "drivers": [
+        {"id": "china", "s": 0.0, "atHi": 30, "atLo": -15, "sigma": 8},
+        {"id": "demand", "s": 0.0, "atHi": 18, "atLo": -18, "sigma": 7},
+        {"id": "supply", "s": 0.0, "atHi": -22, "atLo": 8, "sigma": 6},
+        {"id": "silicon", "s": 0.0, "atHi": -16, "atLo": 0, "sigma": 4},
+        {"id": "tariff", "s": 0.0, "atHi": 14, "atLo": -8, "sigma": 5},
+        {"id": "flake", "s": 0.0, "atHi": 15, "atLo": -10, "sigma": 5}
+      ],
+      "expected_central": 1300.0
+    },
+    {
+      "name": "china tightening +0.30 only",
+      "anchor": 1300,
+      "drivers": [
+        {"id": "china", "s": 0.30, "atHi": 30, "atLo": -15, "sigma": 8}
+      ],
+      "expected_central": 1417.0
+    },
+    {
+      "name": "supply delayed s=-0.20 (asymmetric atLo)",
+      "anchor": 1300,
+      "drivers": [
+        {"id": "supply", "s": -0.20, "atHi": -22, "atLo": 8, "sigma": 6}
+      ],
+      "expected_central": 1320.8
+    },
+    {
+      "name": "base seed drivers → central 1520.28",
+      "anchor": 1300,
+      "drivers": [
+        {"id": "china", "s": 0.30, "atHi": 30, "atLo": -15, "sigma": 8},
+        {"id": "demand", "s": 0.0, "atHi": 18, "atLo": -18, "sigma": 7},
+        {"id": "supply", "s": -0.20, "atHi": -22, "atLo": 8, "sigma": 6},
+        {"id": "silicon", "s": -0.20, "atHi": -16, "atLo": 0, "sigma": 4},
+        {"id": "tariff", "s": 0.40, "atHi": 14, "atLo": -8, "sigma": 5},
+        {"id": "flake", "s": 0.0, "atHi": 15, "atLo": -10, "sigma": 5}
+      ],
+      "expected_central": 1520.28
+    }
+  ],
+  "tolerance": 0.5
+}
