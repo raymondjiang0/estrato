@@ -1,0 +1,16 @@
+export const palette = {
+  paper: '#E9E6DC',
+  raised: '#F3F1EA',
+  graphite: '#1C1E22',
+  graphite2: '#282B31',
+  graphiteLine: '#3A3E45',
+  ink: '#1C1E22',
+  inkSoft: '#5A594F',
+  hairline: '#D6D1C2',
+  hairlineStrong: '#BEB8A6',
+  oxide: '#B06A2C',
+  oxideTint: '#EFE0CF',
+  bear: '#A84A2C',
+  bull: '#2E6E52',
+  steel: '#6E7681',
+} as const
