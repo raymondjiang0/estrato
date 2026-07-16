@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - ESTRATO_DB=sqlite:///./estrato.db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  web:
+    build: ./web
+    ports:
+      - "5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      - VITE_API_BASE=http://localhost:8000
