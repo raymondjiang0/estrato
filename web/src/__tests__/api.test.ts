@@ -10,7 +10,7 @@ describe('api client', () => {
   })
 
   it('propagates AbortSignal to fetch', async () => {
-    const fetchMock = (global.fetch as ReturnType<typeof vi.fn>)
+    const fetchMock = vi.mocked(fetch)
     fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) } as Response)
     const controller = new AbortController()
     await postForecast({}, controller.signal)
@@ -21,7 +21,7 @@ describe('api client', () => {
   })
 
   it('rejects on non-ok response', async () => {
-    const fetchMock = (global.fetch as ReturnType<typeof vi.fn>)
+    const fetchMock = vi.mocked(fetch)
     fetchMock.mockResolvedValue({ ok: false, status: 500, text: async () => 'boom' } as Response)
     await expect(postForecast({})).rejects.toThrow(/500/)
   })

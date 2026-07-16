@@ -1,4 +1,4 @@
-export function money(v: number | null | undefined, digits = 0): string {
+export function money(v: number | null | undefined, _digits = 0): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—'
   return `$${Math.round(v).toLocaleString()}`
 }

@@ -14,14 +14,14 @@ describe('store sequence guard', () => {
 
   it('commitIfLatest applies patch when ticket is current', () => {
     const t = useStore.getState().dispatch()
-    useStore.getState().commitIfLatest(t, { anchor: 1500 })
-    expect(useStore.getState().draft.anchor).toBe(1500)
+    useStore.getState().commitIfLatest(t, { dirty: true })
+    expect(useStore.getState().dirty).toBe(true)
   })
 
   it('commitIfLatest silently drops stale writes', () => {
     const stale = useStore.getState().dispatch()
     useStore.getState().dispatch() // newer ticket issued
-    useStore.getState().commitIfLatest(stale, { anchor: 9999 })
-    expect(useStore.getState().draft.anchor).not.toBe(9999)
+    useStore.getState().commitIfLatest(stale, { dirty: true })
+    expect(useStore.getState().dirty).not.toBe(true)
   })
 })
