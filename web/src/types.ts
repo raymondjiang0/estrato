@@ -4,25 +4,24 @@
  */
 
 export interface paths {
-    "/api/players": {
+    "/api/healthz": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List Players */
-        get: operations["list_players_api_players_get"];
+        /** Healthz */
+        get: operations["healthz_api_healthz_get"];
         put?: never;
-        /** Create Player */
-        post: operations["create_player_api_players_post"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/players/{player_id}": {
+    "/api/forecast": {
         parameters: {
             query?: never;
             header?: never;
@@ -30,217 +29,76 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update Player */
-        put: operations["update_player_api_players__player_id__put"];
-        post?: never;
-        /** Delete Player */
-        delete: operations["delete_player_api_players__player_id__delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/games": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Games */
-        get: operations["list_games_api_games_get"];
         put?: never;
-        /** Create Game */
-        post: operations["create_game_api_games_post"];
+        /** Forecast Endpoint */
+        post: operations["forecast_endpoint_api_forecast_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/games/{game_id}": {
+    "/api/allocate": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get Game */
-        get: operations["get_game_api_games__game_id__get"];
-        /** Update Game */
-        put: operations["update_game_api_games__game_id__put"];
-        post?: never;
-        /** Delete Game */
-        delete: operations["delete_game_api_games__game_id__delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/games/{game_id}/team-stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Team Stats */
-        get: operations["get_team_stats_api_games__game_id__team_stats_get"];
+        get?: never;
         put?: never;
-        /** Upsert Team Stats */
-        post: operations["upsert_team_stats_api_games__game_id__team_stats_post"];
+        /** Allocate Endpoint */
+        post: operations["allocate_endpoint_api_allocate_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/games/{game_id}/players": {
+    "/api/run": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get All Player Stats */
-        get: operations["get_all_player_stats_api_games__game_id__players_get"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Run Endpoint */
+        post: operations["run_endpoint_api_run_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/games/{game_id}/players/{player_id}": {
+    "/api/scenarios": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get Player Stats */
-        get: operations["get_player_stats_api_games__game_id__players__player_id__get"];
+        /** List Scenarios */
+        get: operations["list_scenarios_api_scenarios_get"];
         put?: never;
-        /** Upsert Player Stats */
-        post: operations["upsert_player_stats_api_games__game_id__players__player_id__post"];
+        /** Save Scenario */
+        post: operations["save_scenario_api_scenarios_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/stats/team": {
+    "/api/scenarios/{scenario_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Team Stats */
-        get: operations["team_stats_api_stats_team_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/stats/player/{player_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Player Stats */
-        get: operations["player_stats_api_stats_player__player_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/stats/players/all": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** All Player Stats */
-        get: operations["all_player_stats_api_stats_players_all_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/stats/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Export All */
-        get: operations["export_all_api_stats_export_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reports/player/{player_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Player Report */
-        get: operations["player_report_api_reports_player__player_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reports/team": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Team Report */
-        get: operations["team_report_api_reports_team_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["health_api_health_get"];
+        /** Get Scenario */
+        get: operations["get_scenario_api_scenarios__scenario_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -253,289 +111,258 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** GameCreate */
-        GameCreate: {
+        /** AllocateRequest */
+        AllocateRequest: {
+            /** Active Price */
+            active_price: number;
+            /** P10 Price */
+            p10_price: number;
+            /** Zones */
+            zones: components["schemas"]["ZoneIn"][];
+            params: components["schemas"]["ParamsIn"];
             /**
-             * Date
-             * Format: date
+             * Active Scenario Name
+             * @default Base
              */
-            date: string;
-            /** Opponent */
-            opponent: string;
-            /** Is Home */
-            is_home: boolean;
-            /**
-             * Season
-             * @default 2025-26
-             */
-            season: string;
-            /** Notes */
-            notes?: string | null;
+            active_scenario_name: string;
         };
-        /** GameOut */
-        GameOut: {
+        /** AllocateResponse */
+        AllocateResponse: {
+            /** Per Zone */
+            per_zone: components["schemas"]["ZoneEconomicsOut"][];
+            recommendation: components["schemas"]["RecommendationFactsOut"];
+        };
+        /** ContributionOut */
+        ContributionOut: {
             /** Id */
-            id: number;
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            /** Opponent */
-            opponent: string;
-            /** Is Home */
-            is_home: boolean;
-            /** Season */
-            season: string;
-            /** Notes */
-            notes: string | null;
+            id: string;
+            /** Name */
+            name: string;
+            /** Effect Pct */
+            effect_pct: number;
+            /** Contribution Usd */
+            contribution_usd: number;
         };
-        /** GameUpdate */
-        GameUpdate: {
-            /** Date */
-            date?: null;
-            /** Opponent */
-            opponent?: string | null;
-            /** Is Home */
-            is_home?: boolean | null;
-            /** Season */
-            season?: string | null;
-            /** Notes */
-            notes?: string | null;
+        /** DerivedScenarios */
+        DerivedScenarios: {
+            bear: components["schemas"]["ScenarioTriplet"];
+            base: components["schemas"]["ScenarioTriplet"];
+            bull: components["schemas"]["ScenarioTriplet"];
+        };
+        /** DriverIn */
+        DriverIn: {
+            /** Id */
+            id: string;
+            /** S */
+            s: number;
+            /** Athi */
+            atHi: number;
+            /** Atlo */
+            atLo: number;
+            /** Sigma */
+            sigma: number;
+        };
+        /** ForecastRequest */
+        ForecastRequest: {
+            /** Anchor */
+            anchor: number;
+            /** Drivers */
+            drivers: components["schemas"]["DriverIn"][];
+            /**
+             * N Draws
+             * @default 10000
+             */
+            n_draws: number;
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number | null;
+        };
+        /** ForecastResponse */
+        ForecastResponse: {
+            /** Central */
+            central: number;
+            percentiles: components["schemas"]["PercentileOut"];
+            histogram: components["schemas"]["HistogramOut"];
+            /** Attribution */
+            attribution: components["schemas"]["ContributionOut"][];
+            derived_scenarios: components["schemas"]["DerivedScenarios"];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** PlayerCreate */
-        PlayerCreate: {
-            /** Name */
-            name: string;
-            /** Number */
-            number?: string | null;
-            /** Position */
-            position: string;
+        /** HistogramOut */
+        HistogramOut: {
+            /** Edges */
+            edges: number[];
+            /** Counts */
+            counts: number[];
+        };
+        /** ParamsIn */
+        ParamsIn: {
             /**
-             * Is Center
-             * @default false
+             * Hurdle
+             * @default 15
              */
-            is_center: boolean;
+            hurdle: number;
             /**
-             * Active
-             * @default true
+             * Disc
+             * @default 5
              */
-            active: boolean;
+            disc: number;
+            /**
+             * Horizon
+             * @default 8
+             */
+            horizon: number;
+            /**
+             * Royalty
+             * @default 2.5
+             */
+            royalty: number;
         };
-        /** PlayerGameStatsCreate */
-        PlayerGameStatsCreate: {
-            /** Toi 5V5 */
-            toi_5v5?: number | null;
-            /** Cf60 */
-            cf60?: number | null;
-            /** Ca60 */
-            ca60?: number | null;
-            /** Ff60 */
-            ff60?: number | null;
-            /** Fa60 */
-            fa60?: number | null;
-            /** Sf60 */
-            sf60?: number | null;
-            /** Sa60 */
-            sa60?: number | null;
-            /** Xgf60 */
-            xgf60?: number | null;
-            /** Xga60 */
-            xga60?: number | null;
-            /** Icf */
-            icf?: number | null;
-            /** Isf */
-            isf?: number | null;
-            /** Median Shift Seconds */
-            median_shift_seconds?: number | null;
-            /** Personal Draws Taken */
-            personal_draws_taken?: number | null;
-            /** Personal Draws Won */
-            personal_draws_won?: number | null;
-            /** Team Fo Wins On Ice */
-            team_fo_wins_on_ice?: number | null;
-            /** Team Fo Losses On Ice */
-            team_fo_losses_on_ice?: number | null;
+        /** PercentileOut */
+        PercentileOut: {
+            /** P5 */
+            p5: number;
+            /** P10 */
+            p10: number;
+            /** P50 */
+            p50: number;
+            /** P90 */
+            p90: number;
+            /** P95 */
+            p95: number;
+            /** Mean */
+            mean: number;
         };
-        /** PlayerGameStatsOut */
-        PlayerGameStatsOut: {
-            /** Toi 5V5 */
-            toi_5v5?: number | null;
-            /** Cf60 */
-            cf60?: number | null;
-            /** Ca60 */
-            ca60?: number | null;
-            /** Ff60 */
-            ff60?: number | null;
-            /** Fa60 */
-            fa60?: number | null;
-            /** Sf60 */
-            sf60?: number | null;
-            /** Sa60 */
-            sa60?: number | null;
-            /** Xgf60 */
-            xgf60?: number | null;
-            /** Xga60 */
-            xga60?: number | null;
-            /** Icf */
-            icf?: number | null;
-            /** Isf */
-            isf?: number | null;
-            /** Median Shift Seconds */
-            median_shift_seconds?: number | null;
-            /** Personal Draws Taken */
-            personal_draws_taken?: number | null;
-            /** Personal Draws Won */
-            personal_draws_won?: number | null;
-            /** Team Fo Wins On Ice */
-            team_fo_wins_on_ice?: number | null;
-            /** Team Fo Losses On Ice */
-            team_fo_losses_on_ice?: number | null;
-            /** Player Id */
-            player_id: number;
-            /** Game Id */
-            game_id: number;
+        /** RankEntry */
+        RankEntry: {
+            /** Zone Id */
+            zone_id: string;
+            /** Capital Eff */
+            capital_eff: number;
         };
-        /** PlayerOut */
-        PlayerOut: {
+        /** RecommendationFactsOut */
+        RecommendationFactsOut: {
+            /** Zone Id */
+            zone_id: string;
+            /** Zone Name */
+            zone_name: string;
+            /** Capital Deployed Musd */
+            capital_deployed_musd: number;
+            /** Prod Tpy */
+            prod_tpy: number;
+            /** Rate Tpm */
+            rate_tpm: number;
+            /** Payback Yr */
+            payback_yr: number | null;
+            /** Npv At Active Musd */
+            npv_at_active_musd: number;
+            /** P10 Price Usd */
+            p10_price_usd: number;
+            /** Npv At P10 Musd */
+            npv_at_p10_musd: number | null;
+            /** P10 Slack Musd */
+            p10_slack_musd: number | null;
+            /** P10 Test Passed */
+            p10_test_passed: boolean;
+            /** Rate Limited */
+            rate_limited: boolean;
+            /** Deepest Index */
+            deepest_index: number;
+            /** Best Increment Zone Id */
+            best_increment_zone_id: string | null;
+            /** Best Increment Capital Eff */
+            best_increment_capital_eff: number | null;
+            /** Ranking */
+            ranking: components["schemas"]["RankEntry"][];
+            /** Active Scenario Name */
+            active_scenario_name: string;
+        };
+        /** RunRequest */
+        RunRequest: {
+            /** Anchor */
+            anchor: number;
+            /** Drivers */
+            drivers: components["schemas"]["DriverIn"][];
+            /** Zones */
+            zones: components["schemas"]["ZoneIn"][];
+            params: components["schemas"]["ParamsIn"];
+            /**
+             * N Draws
+             * @default 10000
+             */
+            n_draws: number;
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number | null;
+            /**
+             * Active Scenario Id
+             * @default base
+             */
+            active_scenario_id: string;
+        };
+        /** RunResponse */
+        RunResponse: {
+            forecast: components["schemas"]["ForecastResponse"];
+            allocation: components["schemas"]["AllocateResponse"];
+            /** Active Scenario Id */
+            active_scenario_id: string;
+        };
+        /** ScenarioDetail */
+        ScenarioDetail: {
             /** Id */
-            id: number;
+            id: string;
             /** Name */
             name: string;
-            /** Number */
-            number: string | null;
-            /** Position */
-            position: string;
-            /** Is Center */
-            is_center: boolean;
-            /** Active */
-            active: boolean;
+            /** Narrative */
+            narrative: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
+            /** Updated At */
+            updated_at: string;
         };
-        /** PlayerUpdate */
-        PlayerUpdate: {
+        /** ScenarioSaveRequest */
+        ScenarioSaveRequest: {
             /** Name */
-            name?: string | null;
-            /** Number */
-            number?: string | null;
-            /** Position */
-            position?: string | null;
-            /** Is Center */
-            is_center?: boolean | null;
-            /** Active */
-            active?: boolean | null;
+            name: string;
+            /**
+             * Narrative
+             * @default
+             */
+            narrative: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
         };
-        /** TeamGameStatsCreate */
-        TeamGameStatsCreate: {
-            /** Cf For 5V5 */
-            cf_for_5v5?: number | null;
-            /** Cf Against 5V5 */
-            cf_against_5v5?: number | null;
-            /** Ff For 5V5 */
-            ff_for_5v5?: number | null;
-            /** Ff Against 5V5 */
-            ff_against_5v5?: number | null;
-            /** Xgf 5V5 */
-            xgf_5v5?: number | null;
-            /** Xga 5V5 */
-            xga_5v5?: number | null;
-            /**
-             * Total Game Time
-             * @default 60
-             */
-            total_game_time: number | null;
-            /** Toi Pp */
-            toi_pp?: number | null;
-            /** Toi Pk */
-            toi_pk?: number | null;
-            /**
-             * Other Toi
-             * @default 0
-             */
-            other_toi: number | null;
-            /** Cf For 5V4 */
-            cf_for_5v4?: number | null;
-            /** Cf Against 5V4 */
-            cf_against_5v4?: number | null;
-            /** Xgf 5V4 */
-            xgf_5v4?: number | null;
-            /** Xga 5V4 */
-            xga_5v4?: number | null;
-            /** Cf For 4V5 */
-            cf_for_4v5?: number | null;
-            /** Cf Against 4V5 */
-            cf_against_4v5?: number | null;
-            /** Xgf 4V5 */
-            xgf_4v5?: number | null;
-            /** Xga 4V5 */
-            xga_4v5?: number | null;
-            /** Rush Xgf */
-            rush_xgf?: number | null;
-            /** Oz Fc Xgf */
-            oz_fc_xgf?: number | null;
-            /** Oz Fo Xgf */
-            oz_fo_xgf?: number | null;
-            /** Sust Pos Xgf */
-            sust_pos_xgf?: number | null;
+        /** ScenarioSummary */
+        ScenarioSummary: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Narrative */
+            narrative: string;
+            /** Updated At */
+            updated_at: string;
         };
-        /** TeamGameStatsOut */
-        TeamGameStatsOut: {
-            /** Cf For 5V5 */
-            cf_for_5v5?: number | null;
-            /** Cf Against 5V5 */
-            cf_against_5v5?: number | null;
-            /** Ff For 5V5 */
-            ff_for_5v5?: number | null;
-            /** Ff Against 5V5 */
-            ff_against_5v5?: number | null;
-            /** Xgf 5V5 */
-            xgf_5v5?: number | null;
-            /** Xga 5V5 */
-            xga_5v5?: number | null;
-            /**
-             * Total Game Time
-             * @default 60
-             */
-            total_game_time: number | null;
-            /** Toi Pp */
-            toi_pp?: number | null;
-            /** Toi Pk */
-            toi_pk?: number | null;
-            /**
-             * Other Toi
-             * @default 0
-             */
-            other_toi: number | null;
-            /** Cf For 5V4 */
-            cf_for_5v4?: number | null;
-            /** Cf Against 5V4 */
-            cf_against_5v4?: number | null;
-            /** Xgf 5V4 */
-            xgf_5v4?: number | null;
-            /** Xga 5V4 */
-            xga_5v4?: number | null;
-            /** Cf For 4V5 */
-            cf_for_4v5?: number | null;
-            /** Cf Against 4V5 */
-            cf_against_4v5?: number | null;
-            /** Xgf 4V5 */
-            xgf_4v5?: number | null;
-            /** Xga 4V5 */
-            xga_4v5?: number | null;
-            /** Rush Xgf */
-            rush_xgf?: number | null;
-            /** Oz Fc Xgf */
-            oz_fc_xgf?: number | null;
-            /** Oz Fo Xgf */
-            oz_fo_xgf?: number | null;
-            /** Sust Pos Xgf */
-            sust_pos_xgf?: number | null;
-            /** Game Id */
-            game_id: number;
+        /** ScenarioTriplet */
+        ScenarioTriplet: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Price */
+            price: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -550,6 +377,44 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** ZoneEconomicsOut */
+        ZoneEconomicsOut: {
+            /** Id */
+            id: string;
+            /** Prod Tpy */
+            prod_tpy: number;
+            /** Unit Margin Usd */
+            unit_margin_usd: number;
+            /** Npv Musd */
+            npv_musd: number;
+            /** Irr Pct */
+            irr_pct: number | null;
+            /** Capital Eff */
+            capital_eff: number | null;
+            /** Npv At P10 Musd */
+            npv_at_p10_musd: number | null;
+            /** P10 Slack Musd */
+            p10_slack_musd: number | null;
+            /** Payback Yr */
+            payback_yr: number | null;
+            /** Status */
+            status: string;
+        };
+        /** ZoneIn */
+        ZoneIn: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Aisc */
+            aisc: number;
+            /** Capex */
+            capex: number;
+            /** Rate Tpm */
+            rate_tpm: number;
+            /** Plant Cap Tpm */
+            plant_cap_tpm: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -559,7 +424,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    list_players_api_players_get: {
+    healthz_api_healthz_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -574,129 +439,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlayerOut"][];
+                    "application/json": {
+                        [key: string]: string;
+                    };
                 };
             };
         };
     };
-    create_player_api_players_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PlayerCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlayerOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_player_api_players__player_id__put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                player_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PlayerUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlayerOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_player_api_players__player_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                player_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_games_api_games_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GameOut"][];
-                };
-            };
-        };
-    };
-    create_game_api_games_post: {
+    forecast_endpoint_api_forecast_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -705,40 +455,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["GameCreate"];
+                "application/json": components["schemas"]["ForecastRequest"];
             };
         };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GameOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_game_api_games__game_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                game_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -746,7 +465,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GameOut"];
+                    "application/json": components["schemas"]["ForecastResponse"];
                 };
             };
             /** @description Validation Error */
@@ -760,18 +479,16 @@ export interface operations {
             };
         };
     };
-    update_game_api_games__game_id__put: {
+    allocate_endpoint_api_allocate_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                game_id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["GameUpdate"];
+                "application/json": components["schemas"]["AllocateRequest"];
             };
         };
         responses: {
@@ -781,7 +498,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GameOut"];
+                    "application/json": components["schemas"]["AllocateResponse"];
                 };
             };
             /** @description Validation Error */
@@ -795,78 +512,16 @@ export interface operations {
             };
         };
     };
-    delete_game_api_games__game_id__delete: {
+    run_endpoint_api_run_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                game_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_team_stats_api_games__game_id__team_stats_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                game_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamGameStatsOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsert_team_stats_api_games__game_id__team_stats_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                game_id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TeamGameStatsCreate"];
+                "application/json": components["schemas"]["RunRequest"];
             };
         };
         responses: {
@@ -876,7 +531,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamGameStatsOut"];
+                    "application/json": components["schemas"]["RunResponse"];
                 };
             };
             /** @description Validation Error */
@@ -890,13 +545,11 @@ export interface operations {
             };
         };
     };
-    get_all_player_stats_api_games__game_id__players_get: {
+    list_scenarios_api_scenarios_get: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                game_id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -907,65 +560,21 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlayerGameStatsOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ScenarioSummary"][];
                 };
             };
         };
     };
-    get_player_stats_api_games__game_id__players__player_id__get: {
+    save_scenario_api_scenarios_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                game_id: number;
-                player_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlayerGameStatsOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    upsert_player_stats_api_games__game_id__players__player_id__post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                game_id: number;
-                player_id: number;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PlayerGameStatsCreate"];
+                "application/json": components["schemas"]["ScenarioSaveRequest"];
             };
         };
         responses: {
@@ -975,7 +584,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlayerGameStatsOut"];
+                    "application/json": components["schemas"]["ScenarioDetail"];
                 };
             };
             /** @description Validation Error */
@@ -989,133 +598,12 @@ export interface operations {
             };
         };
     };
-    team_stats_api_stats_team_get: {
-        parameters: {
-            query?: {
-                date_from?: string | null;
-                date_to?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    player_stats_api_stats_player__player_id__get: {
-        parameters: {
-            query?: {
-                date_from?: string | null;
-                date_to?: string | null;
-            };
-            header?: never;
-            path: {
-                player_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    all_player_stats_api_stats_players_all_get: {
-        parameters: {
-            query?: {
-                date_from?: string | null;
-                date_to?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    export_all_api_stats_export_get: {
+    get_scenario_api_scenarios__scenario_id__get: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    player_report_api_reports_player__player_id__get: {
-        parameters: {
-            query?: {
-                date_from?: string | null;
-                date_to?: string | null;
-            };
-            header?: never;
             path: {
-                player_id: number;
+                scenario_id: string;
             };
             cookie?: never;
         };
@@ -1127,7 +615,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["ScenarioDetail"];
                 };
             };
             /** @description Validation Error */
@@ -1137,58 +625,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    team_report_api_reports_team_get: {
-        parameters: {
-            query?: {
-                date_from?: string | null;
-                date_to?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    health_api_health_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
                 };
             };
         };

@@ -2,7 +2,7 @@
 
 dev:
 	@echo "Starting API on :8000 and web on :5173"
-	(cd api && uv run uvicorn estrato.main:app --reload --port 8000) & \
+	(cd api && PYTHONPATH=src uv run uvicorn estrato.main:app --reload --port 8000) & \
 	(cd web && pnpm dev) & \
 	wait
 
@@ -12,7 +12,7 @@ test:
 
 seed:
 	rm -f api/estrato.db
-	cd api && uv run python -m estrato.seed
+	cd api && PYTHONPATH=src uv run python -m estrato.seed
 
 gen-types:
 	cd web && pnpm run gen-types
