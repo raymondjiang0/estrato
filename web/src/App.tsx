@@ -36,7 +36,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/forecast" replace />} />
         <Route path="/forecast" element={<ForecastRoute onSendToDecision={() => navigate('/decision')} />} />
-        <Route path="/decision" element={<DecisionRoute />} />
+        <Route path="/decision" element={<DecisionRoute savedScenarios={scenarios} />} />
         <Route path="/methodology" element={<MethodologyRoute />} />
       </Routes>
     </div>

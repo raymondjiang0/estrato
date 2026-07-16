@@ -10,7 +10,13 @@ import { PriceVsBreakevenChart } from '../viz/PriceVsBreakevenChart'
 import { postAllocate } from '../lib/api'
 import { useStore } from '../lib/store'
 
-export function DecisionRoute() {
+interface ScenarioSummary { id: string; name: string; narrative: string }
+
+interface DecisionRouteProps {
+  savedScenarios: ScenarioSummary[]
+}
+
+export function DecisionRoute({ savedScenarios }: DecisionRouteProps) {
   const draft = useStore((s) => s.draft)
   const forecast = useStore((s) => s.forecast) as any
   const allocation = useStore((s) => s.allocation) as any
@@ -26,6 +32,8 @@ export function DecisionRoute() {
     controllerRef.current = controller
     const state = useStore.getState()
     const ticket = state.dispatch()
+    const activeScenarioName =
+      savedScenarios.find((s) => s.id === state.savedScenarioId)?.name ?? 'Base'
     ;(async () => {
       try {
         const result = await postAllocate<any>(
@@ -34,7 +42,7 @@ export function DecisionRoute() {
             p10_price: forecast.percentiles.p10,
             zones: draft.zones,
             params: draft.params,
-            active_scenario_name: state.savedScenarioId ?? 'Base',
+            active_scenario_name: activeScenarioName,
           },
           controller.signal,
         )
